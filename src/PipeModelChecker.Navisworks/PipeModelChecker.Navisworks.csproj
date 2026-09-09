@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>PipeModelChecker</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NavisworksInstallDir Condition="'$(NavisworksInstallDir)' == ''">E:\auto\Navisworks Manage 2024</NavisworksInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PipeModelChecker.Core\PipeModelChecker.Core.csproj" />
+    <ProjectReference Include="..\PipeModelChecker.Contracts\PipeModelChecker.Contracts.csproj" />
+    <ProjectReference Include="..\PipeModelChecker.AutoCAD.V0\PipeModelChecker.AutoCAD.V0.csproj" ReferenceOutputAssembly="false" />
+    <Reference Include="Autodesk.Navisworks.Api">
+      <HintPath>$(NavisworksInstallDir)\Autodesk.Navisworks.Api.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Autodesk.Navisworks.Controls">
+      <HintPath>$(NavisworksInstallDir)\Autodesk.Navisworks.Controls.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\config\navisworks_extraction.json" Link="config\navisworks_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\pid_extraction.json" Link="config\pid_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\matching_rules.json" Link="config\matching_rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\instrument_extraction.json" Link="config\instrument_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\instrument_matching.json" Link="config\instrument_matching.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Target Name="CopyCadPluginToBuild" AfterTargets="Build">
+    <MakeDir Directories="$(TargetDir)cad-plugin" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\PipeModelChecker.AutoCAD.V0\bin\$(Configuration)\net48\PipeModelChecker.AutoCAD.V0.dll;$(MSBuildProjectDirectory)\..\PipeModelChecker.Contracts\bin\$(Configuration)\net48\PipeModelChecker.Contracts.dll" DestinationFolder="$(TargetDir)cad-plugin" />
+  </Target>
+  <Target Name="CopyCadPluginToPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)cad-plugin" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\PipeModelChecker.AutoCAD.V0\bin\$(Configuration)\net48\PipeModelChecker.AutoCAD.V0.dll;$(MSBuildProjectDirectory)\..\PipeModelChecker.Contracts\bin\$(Configuration)\net48\PipeModelChecker.Contracts.dll" DestinationFolder="$(PublishDir)cad-plugin" />
+  </Target>
+</Project>

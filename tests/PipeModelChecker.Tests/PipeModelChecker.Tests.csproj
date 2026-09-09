@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PipeModelChecker.Core\PipeModelChecker.Core.csproj" />
+    <ProjectReference Include="..\..\src\PipeModelChecker.Contracts\PipeModelChecker.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\config\navisworks_extraction.json" Link="config\navisworks_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\pid_extraction.json" Link="config\pid_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\matching_rules.json" Link="config\matching_rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\instrument_extraction.json" Link="config\instrument_extraction.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\config\instrument_matching.json" Link="config\instrument_matching.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

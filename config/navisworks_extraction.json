@@ -1,0 +1,12 @@
+{
+  "AllowedExtensions": [
+    ".nwc",
+    ".rvm"
+  ],
+  "ContainerNamePatterns": [
+    "^/.+PIPE(?:-\\d+)?$"
+  ],
+  "BranchNamePattern": "^.+/B(?<branch>[0-9]+[A-Z]?)$",
+  "StripLeadingSlash": true,
+  "FailWhenNoValidContainer": true
+}

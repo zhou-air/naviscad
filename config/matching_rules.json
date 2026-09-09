@@ -1,0 +1,5 @@
+{
+  "ReviewIdentityFields": ["Service", "Sequence"],
+  "DifferenceFields": ["Bore", "Spec", "Suffix"],
+  "MaxCandidatesPerPipe": 20
+}

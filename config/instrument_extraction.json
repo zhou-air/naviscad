@@ -1,0 +1,42 @@
+{
+  "CadBlockRules": [
+    {
+      "Id": "DCS_INSTRUMENT_BLOCK",
+      "BlockNamePatterns": [
+        "^I-就地集中DCS仪表$"
+      ],
+      "CodeAttributeTag": "上",
+      "SerialAttributeTag": "下",
+      "TopRightAttributeTag": "右上",
+      "BottomRightAttributeTag": "右下",
+      "MiddleAttributeTag": "中",
+      "MotorMarkerValue": "M"
+    }
+  ],
+  "AuditOnlyBlockRules": [
+    {
+      "Id": "UNTAGGED_INSTRUMENT_VALVE",
+      "BlockNamePatterns": [
+        "^仪表阀门$"
+      ],
+      "AttributeTag": "M",
+      "AttributeValuePattern": "^1$",
+      "Reason": "仪表阀门块仅包含固定属性 M=1，没有确定性位号字段，仅作审计。"
+    }
+  ],
+  "CodePattern": "^[A-Z]{1,8}$",
+  "SerialPattern": "^[0-9]{5,6}$",
+  "ModelContainerNamePatterns": [
+    "^/INSTRUMENT-103$",
+    "^/INSTUMENT-HAILE$",
+    "^/INS-10-15$",
+    "^/NEW-INST$"
+  ],
+  "ModelContainerChildPattern": "-(?<code>[A-Z]{1,8})-(?<serial>[0-9]{5,6})$",
+  "ModelBranchParentPattern": "^.*/B[0-9]+[A-Z]?$",
+  "ModelBranchLeafPattern": "^/(?<code>[A-Z]{1,8})-(?<serial>[0-9]{5,6})$",
+  "NormalizeUnicodeDashes": true,
+  "RemoveAllWhitespace": true,
+  "StripLeadingSlash": true,
+  "FailWhenNoInstruments": false
+}

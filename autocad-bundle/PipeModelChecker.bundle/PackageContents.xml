@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application" Name="PipeModelChecker AutoCAD V0" AppVersion="1.0.0" Description="Read-only P&amp;ID text extraction proof" ProductCode="{BAE3E055-1353-4FCE-9EF0-06F949385FC8}">
+  <CompanyDetails Name="Local" />
+  <Components>
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.0" />
+    <ComponentEntry AppName="PipeModelChecker.AutoCAD.V0" Version="1.0.0" ModuleName="./Contents/Windows/PipeModelChecker.AutoCAD.V0.dll" AppType=".Net" LoadOnAutoCADStartup="True" LoadOnCommandInvocation="True">
+      <Commands GroupName="PipeModelCheckerCommands">
+        <Command Global="PMC_V0_SCAN" Local="PMC_V0_SCAN" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>
