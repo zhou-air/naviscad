@@ -1,8 +1,19 @@
-# naviscad · P&ID 与三维模型核对工具
+# NavisCAD (PipeModelChecker) · AutoCAD P&ID 与 Navisworks 三维模型核对工具
+
+[English overview and quick start](README.en.md)
+
+**Read-only P&ID-to-3D model verification for piping and instrumentation.** 对比 AutoCAD DWG 中的管道号、仪表位号与 Navisworks NWC/RVM 模型，自动输出精确匹配、差异待确认和未找到项的 Excel 审计报告。
 
 PipeModelChecker 是面向 P&ID（AutoCAD DWG）与 Navisworks 三维模型的管道、仪表自动核对工具。程序通过 Autodesk 官方 .NET API 只读读取工程数据，采用确定性匹配规则，将精确匹配、差异待确认和未找到项分别输出到中文 Excel 报表。
 
 当前功能版本为 V4。本仓库提供源码、配置、构建脚本和测试，不包含实际工程图纸、模型、运行报表或预编译程序。
+
+## 常见使用场景
+
+- **怎样核对 P&ID 与三维模型的管道号和仪表位号？** 选择 DWG 和 NWC/RVM，程序用 Autodesk 官方 .NET API 只读提取文字、属性和模型结构，按规则匹配。
+- **管号相同但管径或等级不同怎么办？** 介质和流水号一致而管径、等级或后缀有差异时进入 `FIELD_DIFFERENCE_REVIEW`，保留供工程师确认；不会自动改正图纸。
+- **能否识别扫描 PDF 或仅含图形的仪表？** 不能。当前读取 DWG 文字和具属性的仪表块，不做 OCR；NWD/NWF 未启用。新项目须按图纸和模型样本校验规则。
+- **只想在 AutoCAD 图纸里定位位号？** 使用 [PidNavigator](https://github.com/zhou-air/PidNavigator)；它负责图内导航，不负责二维/三维比对。
 
 ## 运行环境与源码构建
 
